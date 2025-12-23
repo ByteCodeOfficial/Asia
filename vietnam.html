@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Культура Вьетнама | Традиции и искусство</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #DA251D;
+            --secondary: #FFCE00;
+            --accent: #1A1A2E;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+            --gold: #FFCE00;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Навигация */
+        .navbar {
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--gold) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Герой секция */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .btn-hero {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Секции */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            color: var(--dark);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        /* Карточки */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            background: white;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img-top {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card-custom:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        
+        .card-body-custom {
+            padding: 25px;
+        }
+        
+        .card-title-custom {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .card-text-custom {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Особенности */
+        .feature-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Традиции */
+        .tradition-section {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .tradition-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        /* Галерея */
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 250px;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Цитата */
+        .quote-section {
+            background: linear-gradient(45deg, var(--primary), #b30000);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .quote {
+            font-size: 1.6rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .quote-author {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+        
+        /* Футер */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer h5 {
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Дополнительные стили */
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23DA251D' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .dragon-decoration {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-yin-yang"></i> AsiaCulture
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="china.html">Китай</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="japan.html">Япония</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="india.html">Индия</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="korea.html">Корея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="thailand.html">Таиланд</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="vietnam.html">Вьетнам</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate-fadeInUp">
+                <h1 class="hero-title">Культура Вьетнама</h1>
+                <p class="hero-subtitle">Страна драконов и восходящего развития с уникальным культурным наследием</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- О культуре Вьетнама -->
+    <section class="section bg-pattern" id="about">
+        <div class="container">
+            <h2 class="section-title">Культурное наследие Вьетнама</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-dragon"></i>
+                        </div>
+                        <h3 class="feature-title">Мифология и легенды</h3>
+                        <p>Вьетнамская культура богата легендами о драконах и феях. Легенда о Лак Лонг Куане и Ау Ко рассказывает о происхождении вьетнамского народа.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3 class="feature-title">Культура воды</h3>
+                        <p>Вьетнам - страна рек и дельт. Водная культура отражается в традиционных промыслах, сельском хозяйстве и образе жизни вьетнамцев.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-family"></i>
+                        </div>
+                        <h3 class="feature-title">Семейные ценности</h3>
+                        <p>Культ предков и сильные семейные связи - основа вьетнамского общества. Уважение к старшим и забота о родителях - важнейшие добродетели.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Традиции -->
+    <section class="section" id="traditions">
+        <div class="container">
+            <h2 class="section-title">Традиции и праздники Вьетнама</h2>
+            
+            <div class="tradition-section" id="tet">
+                <h3 class="tradition-title">Тет - вьетнамский Новый год <i class="dragon-decoration">🐉</i></h3>
+                <div class="row">
+                    <div class="col-md-8">
+                        <p>Самый важный праздник во Вьетнаме, отмечающий приход весны по лунному календарю. Символизирует обновление и надежду.</p>
+                        <p><strong>Традиции:</strong></p>
+                        <ul>
+                            <li>Семейные воссоединения и поминание предков</li>
+                            <li>Уборка и украшение домов цветами персика и кумквата</li>
+                            <li>Приготовление традиционных блюд баньтьынг и баньтет</li>
+                            <li>Дарение денег в красных конвертах (ликси)</li>
+                            <li>Посещение храмов и пагод в первый день нового года</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="https://avatars.mds.yandex.net/i?id=207b7b78b56e5dc73646d6a4835a9d4f1069669d0a5a9387-12538254-images-thumbs&n=13" class="img-fluid rounded" alt="Тет - вьетнамский Новый год">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tradition-section">
+                <h3 class="tradition-title">Аозай - традиционное платье <i class="dragon-decoration">👘</i></h3>
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="https://avatars.mds.yandex.net/i?id=4bd4f6ff7d08625c55b434514d0dd04ac60e2ee1-3552885-images-thumbs&n=13" class="img-fluid rounded" alt="Аозай">
+                    </div>
+                    <div class="col-md-8">
+                        <p>Элегантное вьетнамское платье, ставшее символом вьетнамской женственности и культурной идентичности.</p>
+                        <p><strong>Особенности:</strong></p>
+                        <ul>
+                            <li>Ношение на особые occasions: свадьбы, праздники, выпускные</li>
+                            <li>Облегающий крой с длинными разрезами по бокам</li>
+                            <li>Современные интерпретации с различными тканями и узорами</li>
+                            <li>Сочетание с традиционными коническими шляпами (нонла)</li>
+                            <li>Символ элегантности и культурной гордости</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tradition-section">
+                <h3 class="tradition-title">Культ предков <i class="dragon-decoration">🕯️</i></h3>
+                <div class="row">
+                    <div class="col-md-8">
+                        <p>Важнейший аспект вьетнамской духовности, объединяющий буддийские, даосские и конфуцианские традиции.</p>
+                        <p><strong>Практики:</strong></p>
+                        <ul>
+                            <li>Создание домашних алтарей для почитания предков</li>
+                            <li>Регулярные подношения пищи, напитков и благовоний</li>
+                            <li>Празднование дней поминовения усопших</li>
+                            <li>Сохранение семейных традиций и ценностей</li>
+                            <li>Вера в то, что предки защищают и направляют живых</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="https://avatars.mds.yandex.net/i?id=13cafef22e5d4c7dd1952c528e98253e4e5c085d-12511705-images-thumbs&n=13" class="img-fluid rounded" alt="Культ предков">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Кухня -->
+    <section class="section bg-light" id="cuisine">
+        <div class="container">
+            <h2 class="section-title">Вьетнамская кухня</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom">
+                        <img src="https://avatars.mds.yandex.net/i?id=9a7e5153c5514d2eb3af152be6339b11a1aeb8fc-8895799-images-thumbs&n=13" class="card-img-top" alt="Фо">
+                        <div class="card-body-custom">
+                            <h3 class="card-title-custom">Фо</h3>
+                            <p class="card-text-custom">Знаменитый вьетнамский суп с рисовой лапшой, говядиной или курицей, ароматными травами и специями. Символ вьетнамской кухни во всем мире.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom">
+                        <img src="https://avatars.mds.yandex.net/i?id=db371b5957d6485825784323725d0f2b42ec6211-4276765-images-thumbs&n=13" class="card-img-top" alt="Бань ми">
+                        <div class="card-body-custom">
+                            <h3 class="card-title-custom">Бань ми</h3>
+                            <p class="card-text-custom">Вьетнамский сэндвич на французском багете с различными начинками: свининой, паштетом, маринованными овощами и свежей зеленью.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom">
+                        <img src="https://avatars.mds.yandex.net/i?id=6394209114fdda6ea1302723c6593e551a00d6a3-12482641-images-thumbs&n=13" class="card-img-top" alt="Спринг роллы">
+                        <div class="card-body-custom">
+                            <h3 class="card-title-custom">Спринг роллы</h3>
+                            <p class="card-text-custom">Свежие или жареные роллы с начинкой из свинины, креветок, овощей и вермишели, завернутые в рисовую бумагу.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цитата -->
+    <section class="quote-section">
+        <div class="container">
+            <p class="quote">"Когда враг приходит в дом, даже женщины должны сражаться."</p>
+            <p class="quote-author">- Вьетнамская народная мудрость</p>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Галерея вьетнамской культуры</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=6cafc7fbd76a2c690f8ab1241d79650389d5cd1a-4312678-images-thumbs&n=13" class="gallery-img" alt="Залив Халонг">
+                        <div class="gallery-overlay">
+                            <h4>Залив Халонг</h4>
+                            <p>Природное чудо Вьетнама</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=5954fe2ad4dbdfef314241760d64baac6a2e4289-4956265-images-thumbs&n=13" class="gallery-img" alt="Вьетнамские храмы">
+                        <div class="gallery-overlay">
+                            <h4>Вьетнамские храмы</h4>
+                            <p>Духовные центры страны</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=9447580e181f51baa13385402325d3b3d8f2fd97-10851151-images-thumbs&n=13" class="gallery-img" alt="Традиционный костюм">
+                        <div class="gallery-overlay">
+                            <h4>Традиционный костюм</h4>
+                            <p>Элегантность аозай</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>Культура Вьетнама</h5>
+                    <p>Страна с богатой историей, уникальными культурными традициями и гостеприимным народом, сохранившая свою идентичность через века.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Страны</h5>
+                    <ul class="footer-links">
+                        <li><a href="china.html">Китай</a></li>
+                        <li><a href="japan.html">Япония</a></li>
+                        <li><a href="india.html">Индия</a></li>
+                        <li><a href="korea.html">Корея</a></li>
+                        <li><a href="thailand.html">Таиланд</a></li>
+                        <li><a href="vietnam.html">Вьетнам</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Традиции Вьетнама</h5>
+                    <ul class="footer-links">
+                        <li><a href="vietnam.html#tet">Тет - Новый год</a></li>
+                        <li><a href="#cuisine">Вьетнамская кухня</a></li>
+                        <li><a href="#">Культ предков</a></li>
+                        <li><a href="#">Традиционный аозай</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Разделы</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="vietnam.html#about">О культуре</a></li>
+                        <li><a href="vietnam.html#traditions">Традиции</a></li>
+                        <li><a href="vietnam.html#cuisine">Кухня</a></li>
+                        <li><a href="vietnam.html#gallery">Галерея</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Культура Азии. Все права защищены. | Проект Артёма Коннова</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Анимация при прокрутке
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.98)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.95)';
+            }
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

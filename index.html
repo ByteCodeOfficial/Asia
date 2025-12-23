@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Культура Азии | Традиции и искусство</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #B71C1C;
+            --secondary: #F57C00;
+            --accent: #4A148C;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+            --gold: #D4AF37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Навигация */
+        .navbar {
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--gold) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Герой секция */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .btn-hero {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Секции */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            color: var(--dark);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        /* Карточки */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            background: white;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img-top {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card-custom:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        
+        .card-body-custom {
+            padding: 25px;
+        }
+        
+        .card-title-custom {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .card-text-custom {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Особенности */
+        .feature-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Галерея */
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 300px;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Страны */
+        .country-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            background: white;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .country-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .country-flag {
+            height: 180px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .country-info {
+            padding: 20px;
+        }
+        
+        .country-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        /* Цитата */
+        .quote-section {
+            background: linear-gradient(45deg, var(--dark), var(--accent));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .quote {
+            font-size: 1.8rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .quote-author {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+        
+        /* Футер */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h5 {
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Дополнительные стили */
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23b71c1c' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-yin-yang"></i> AsiaCulture
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="china.html">Китай</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="japan.html">Япония</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="india.html">Индия</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="korea.html">Корея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="thailand.html">Таиланд</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content animate-fadeInUp">
+                <h1 class="hero-title">Культура Азии</h1>
+                <p class="hero-subtitle">Откройте для себя удивительный мир традиций, искусства и философии народов Азии</p>
+                <a href="#countries" class="btn btn-hero">Исследовать <i class="fas fa-arrow-down ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О культуре -->
+    <section class="section bg-pattern" id="about">
+        <div class="container">
+            <h2 class="section-title">Многообразие азиатской культуры</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-hands"></i>
+                        </div>
+                        <h3 class="feature-title">Традиции и обычаи</h3>
+                        <p>Азия славится своими уникальными традициями, передающимися из поколения в поколение и отражающими глубокую мудрость народов.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3 class="feature-title">Кулинарное искусство</h3>
+                        <p>Азиатская кухня - это не просто еда, а целая философия, искусство приготовления и особая культура потребления.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-pagoda"></i>
+                        </div>
+                        <h3 class="feature-title">Архитектура и искусство</h3>
+                        <p>Уникальные храмы, дворцы и произведения искусства отражают богатую историю и духовные традиции Азии.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Страны Азии -->
+    <section class="section" id="countries">
+        <div class="container">
+            <h2 class="section-title">Страны Азии</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <a href="china.html" class="country-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=9fc00995b9100daeb09a2a108fad8afd3f49b41e-5468296-images-thumbs&n=13" class="country-flag" alt="Китай">
+                        <div class="country-info">
+                            <h3 class="country-name">Китай</h3>
+                            <p class="card-text-custom">Древняя цивилизация с богатой историей, философией конфуцианства и уникальными традициями.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <a href="japan.html" class="country-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=94088d6524c9413091062ef43fe0fd603b09ead9-5334852-images-thumbs&n=13" class="country-flag" alt="Япония">
+                        <div class="country-info">
+                            <h3 class="country-name">Япония</h3>
+                            <p class="card-text-custom">Страна восходящего солнца с уникальным сочетанием древних традиций и современных технологий.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <a href="india.html" class="country-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=b42bbafb40783b1770aae716e2994874bd04d4ab-9182425-images-thumbs&n=13" class="country-flag" alt="Индия">
+                        <div class="country-info">
+                            <h3 class="country-name">Индия</h3>
+                            <p class="card-text-custom">Колоритная страна с разнообразными религиями, яркими фестивалями и древней культурой.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <a href="korea.html" class="country-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=2c1d92763106c3dc1c7721fd80319e212fd4685c-10102345-images-thumbs&n=13" class="country-flag" alt="Корея">
+                        <div class="country-info">
+                            <h3 class="country-name">Корея</h3>
+                            <p class="card-text-custom">Страна утренней свежести с уникальной кухней, традиционными костюмами ханбок и К-поп культурой.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <a href="thailand.html" class="country-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=30070db81fb49bc678359f19ca038d46efc4228b-12684404-images-thumbs&n=13" class="country-flag" alt="Таиланд">
+                        <div class="country-info">
+                            <h3 class="country-name">Таиланд</h3>
+                            <p class="card-text-custom">Страна улыбок с буддийскими храмами, красочными фестивалями и уникальной кухней.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <a href="vietnam.html" class="country-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=9fa059e0f12aadf6cceb14ee477f158a0625e2fe-15410706-images-thumbs&n=13" class="country-flag" alt="Вьетнам">
+                        <div class="country-info">
+                            <h3 class="country-name">Вьетнам</h3>
+                            <p class="card-text-custom">Страна с богатой историей, уникальной кухней и красивыми пейзажами от гор до побережья.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Цитата -->
+    <section class="quote-section">
+        <div class="container">
+            <p class="quote">"Азия - это не просто континент, это колыбель цивилизаций, где древние традиции гармонично переплетаются с современностью, создавая уникальный культурный ландшафт."</p>
+            <p class="quote-author">- Исследователь азиатской культуры</p>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Галерея азиатской культуры</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=b88b32779d77d89e47b9d0778c35c01db7ef1d5a-9065839-images-thumbs&n=13" class="gallery-img" alt="Азиатская архитектура">
+                        <div class="gallery-overlay">
+                            <h4>Храмы и пагоды</h4>
+                            <p>Уникальная архитектура азиатских храмов</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=e7cfd19c5986337a88901228622ae747d0fe650c-4435067-images-thumbs&n=13" class="gallery-img" alt="Азиатская кухня">
+                        <div class="gallery-overlay">
+                            <h4>Кулинарные традиции</h4>
+                            <p>Разнообразие азиатской кухни</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=4195a34777d424c6518ef433a27275353c7b4828-9855103-images-thumbs&n=13" class="gallery-img" alt="Азиатские фестивали">
+                        <div class="gallery-overlay">
+                            <h4>Фестивали и праздники</h4>
+                            <p>Яркие и красочные праздники Азии</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>О проекте</h5>
+                    <p>Сайт посвящен богатому культурному наследию народов Азии. Мы исследуем традиции, искусство и философию этого удивительного региона.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Страны</h5>
+                    <ul class="footer-links">
+                        <li><a href="china.html">Китай</a></li>
+                        <li><a href="japan.html">Япония</a></li>
+                        <li><a href="india.html">Индия</a></li>
+                        <li><a href="korea.html">Корея</a></li>
+                        <li><a href="thailand.html">Таиланд</a></li>
+                    </ul>
+                </div>
+                  <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Разделы</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="index.html#about">О культуре</a></li>
+                        <li><a href="index.html#countries">Страны Азии</a></li>
+                    
+                        <li><a href="index.html#gallery">Галерея</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Культура Азии. Все права защищены. | Проект Артёма Коннова</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Анимация при прокрутке
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.98)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.95)';
+            }
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

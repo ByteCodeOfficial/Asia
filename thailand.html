@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Культура Таиланда | Традиции и искусство</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ED1C24;
+            --secondary: #241D4F;
+            --accent: #F8C300;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+            --gold: #FFD700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Навигация */
+        .navbar {
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--gold) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Герой секция */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .btn-hero {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Секции */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            color: var(--dark);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        /* Карточки */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            background: white;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img-top {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card-custom:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        
+        .card-body-custom {
+            padding: 25px;
+        }
+        
+        .card-title-custom {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .card-text-custom {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Особенности */
+        .feature-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Традиции */
+        .tradition-section {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .tradition-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        /* Галерея */
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 250px;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Цитата */
+        .quote-section {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .quote {
+            font-size: 1.6rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .quote-author {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+        
+        /* Футер */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer h5 {
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Дополнительные стили */
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ED1C24' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .elephant {
+            font-size: 1.5rem;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-yin-yang"></i> AsiaCulture
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="china.html">Китай</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="japan.html">Япония</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="india.html">Индия</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="korea.html">Корея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="thailand.html">Таиланд</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="vietnam.html">Вьетнам</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate-fadeInUp">
+                <h1 class="hero-title">Культура Таиланда</h1>
+                <p class="hero-subtitle">Страна улыбок и буддийских традиций с богатым культурным наследием</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- О культуре Таиланда -->
+    <section class="section bg-pattern" id="about">
+        <div class="container">
+            <h2 class="section-title">Культурное наследие Таиланда</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h3 class="feature-title">Страна улыбок</h3>
+                        <p>Тайцы известны своим гостеприимством и дружелюбием. Улыбка в Таиланде имеет множество значений и является важной частью общения.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-pagoda"></i>
+                        </div>
+                        <h3 class="feature-title">Буддийские традиции</h3>
+                        <p>Буддизм Тхеравады глубоко проник в тайскую культуру, влияя на искусство, архитектуру и повседневную жизнь тайцев.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-elephant"></i>
+                        </div>
+                        <h3 class="feature-title">Королевские традиции</h3>
+                        <p>Монархия играет важную роль в тайском обществе. Король пользуется огромным уважением и считается защитником буддизма.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Традиции -->
+    <section class="section" id="traditions">
+        <div class="container">
+            <h2 class="section-title">Традиции и праздники Таиланда</h2>
+            
+            <div class="tradition-section" id="songkran">
+                <h3 class="tradition-title">Сонгкран - тайский Новый год <i class="elephant">🐘</i></h3>
+                <div class="row">
+                    <div class="col-md-8">
+                        <p>Традиционный праздник, знаменующий начало нового года по тайскому солнечному календарю. Самый важный и веселый праздник в Таиланде.</p>
+                        <p><strong>Традиции:</strong></p>
+                        <ul>
+                            <li>Обливание водой как символ очищения и обновления</li>
+                            <li>Посещение храмов и подношения монахам</li>
+                            <li>Омовение статуй Будды ароматной водой</li>
+                            <li>Традиционные танцы и песни</li>
+                            <li>Освобождение птиц и рыб как акт заслуги</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="https://avatars.mds.yandex.net/i?id=ce0aec8b193cf13638958d39db5e9599fd201e12-5443562-images-thumbs&n=13" class="img-fluid rounded" alt="Сонгкран">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tradition-section">
+                <h3 class="tradition-title">Лой Кратонг - фестиваль огней <i class="elephant">🪷</i></h3>
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="https://avatars.mds.yandex.net/i?id=f808f9b50ca795ddc194ab88b415be43b7f1ee04-8129946-images-thumbs&n=13" class="img-fluid rounded" alt="Лой Кратонг">
+                    </div>
+                    <div class="col-md-8">
+                        <p>Красивый фестиваль, отмечаемый в полнолуние 12-го месяца тайского лунного календаря. Символизирует отпущение обид и начало нового.</p>
+                        <p><strong>Традиции:</strong></p>
+                        <ul>
+                            <li>Запуск кратонгов (лодочек) по рекам и каналам</li>
+                            <li>Кратонги изготавливаются из банановых листьев и цветов</li>
+                            <li>Помещение в кратонг монет, волос и ногтей как символов плохого</li>
+                            <li>Запуск небесных фонариков (кхом лой)</li>
+                            <li>Фейерверки и культурные представления</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tradition-section">
+                <h3 class="tradition-title">Тайский массаж <i class="elephant">💆</i></h3>
+                <div class="row">
+                    <div class="col-md-8">
+                        <p>Древнее искусство исцеления, сочетающее акупрессуру, йогические позы и энергетические линии. Является важной частью тайской традиционной медицины.</p>
+                        <p><strong>Особенности:</strong></p>
+                        <ul>
+                            <li>Влияние аюрведической и китайской медицины</li>
+                            <li>Работа с энергетическими линиями (сен)</li>
+                            <li>Использование в буддийских храмах как лечебной практики</li>
+                            <li>Сочетание растяжки и точечного давления</li>
+                            <li>Восстановление баланса энергии в организме</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="https://avatars.mds.yandex.net/i?id=f9737bb414c26aa8e986d159ba224caf14c068e6-5858863-images-thumbs&n=13" class="img-fluid rounded" alt="Тайский массаж">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Кухня -->
+    <section class="section bg-light" id="cuisine">
+        <div class="container">
+            <h2 class="section-title">Тайская кухня</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom">
+                        <img src="https://avatars.mds.yandex.net/i?id=59632765b43025634b2f557d78a544bd85da02fc-5965946-images-thumbs&n=13" class="card-img-top" alt="Том Ям">
+                        <div class="card-body-custom">
+                            <h3 class="card-title-custom">Том Ям</h3>
+                            <p class="card-text-custom">Знаменитый острый и кислый суп с креветками, грибами, лемонграссом и каффир-лаймом. Символ тайской кухни, известный своим уникальным балансом вкусов.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom">
+                        <img src="https://avatars.mds.yandex.net/i?id=b0f7141f2a470c2df6574850d19227c7a5357be3-9097894-images-thumbs&n=13" class="card-img-top" alt="Пад Тай">
+                        <div class="card-body-custom">
+                            <h3 class="card-title-custom">Пад Тай</h3>
+                            <p class="card-text-custom">Жареная рисовая лапша с яйцом, тофу, креветками и ростками сои. Подается с лаймом, измельченным арахисом и чили. Одно из самых популярных блюд тайской кухни.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom">
+                        <img src="https://avatars.mds.yandex.net/i?id=44156f3132f1ae0c391eef980e9952d1104e90ca-5433946-images-thumbs&n=13" class="card-img-top" alt="Манго стики райс">
+                        <div class="card-body-custom">
+                            <h3 class="card-title-custom">Манго стики райс</h3>
+                            <p class="card-text-custom">Сладкое блюдо из спелого манго и клейкого риса, политое кокосовым молоком. Идеальное сочетание сладости и текстуры, популярный тайский десерт.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цитата -->
+    <section class="quote-section">
+        <div class="container">
+            <p class="quote">"Улыбайся, и весь мир улыбнется тебе в ответ."</p>
+            <p class="quote-author">- Тайская народная мудрость</p>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Галерея тайской культуры</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=a3501c8b73c76de9b27de4b73066ae9637aadc56-4034369-images-thumbs&n=13" class="gallery-img" alt="Бангкок">
+                        <div class="gallery-overlay">
+                            <h4>Бангкок</h4>
+                            <p>Столица Таиланда</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=b3b3deb8724c683b1cc7473281d08ef80f886334ac4618d0-13013729-images-thumbs&n=13" class="gallery-img" alt="Тайские храмы">
+                        <div class="gallery-overlay">
+                            <h4>Тайские храмы</h4>
+                            <p>Буддийские святыни</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=c76ab17ada585232a999ee31ee61ce745025be88-9065979-images-thumbs&n=13" class="gallery-img" alt="Тайский фестиваль">
+                        <div class="gallery-overlay">
+                            <h4>Тайский фестиваль</h4>
+                            <p>Яркие празднования</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>Культура Таиланда</h5>
+                    <p>Страна с богатыми буддийскими традициями, гостеприимными людьми и уникальным культурным наследием, где древние обычаи гармонично сочетаются с современностью.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Страны</h5>
+                    <ul class="footer-links">
+                        <li><a href="china.html">Китай</a></li>
+                        <li><a href="japan.html">Япония</a></li>
+                        <li><a href="india.html">Индия</a></li>
+                        <li><a href="korea.html">Корея</a></li>
+                        <li><a href="thailand.html">Таиланд</a></li>
+                        <li><a href="vietnam.html">Вьетнам</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Традиции Таиланда</h5>
+                    <ul class="footer-links">
+                        <li><a href="thailand.html#songkran">Сонгкран</a></li>
+                        <li><a href="#cuisine">Тайская кухня</a></li>
+                        <li><a href="#">Тайский массаж</a></li>
+                        <li><a href="#">Лой Кратонг</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Разделы</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="thailand.html#about">О культуре</a></li>
+                        <li><a href="thailand.html#traditions">Традиции</a></li>
+                        <li><a href="thailand.html#cuisine">Кухня</a></li>
+                        <li><a href="thailand.html#gallery">Галерея</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Культура Азии. Все права защищены. | Проект Артёма Коннова</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Анимация при прокрутке
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.98)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.95)';
+            }
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Культура Китая | Традиции и искусство</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #C62828;
+            --secondary: #FF9800;
+            --accent: #4A148C;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+            --gold: #D4AF37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* Навигация */
+        .navbar {
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--gold) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Герой секция */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .btn-hero {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Секции */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            color: var(--dark);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        /* Карточки */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 100%;
+            background: white;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img-top {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card-custom:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        
+        .card-body-custom {
+            padding: 25px;
+        }
+        
+        .card-title-custom {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .card-text-custom {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Особенности */
+        .feature-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Традиции */
+        .tradition-section {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .tradition-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        /* Галерея */
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 250px;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Цитата */
+        .quote-section {
+            background: linear-gradient(45deg, var(--primary), #8B0000);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .quote {
+            font-size: 1.6rem;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .quote-author {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+        
+        /* Футер */
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer h5 {
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Дополнительные стили */
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23c62828' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .dragon-decoration {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-yin-yang"></i> AsiaCulture
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="china.html">Китай</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="japan.html">Япония</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="india.html">Индия</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="korea.html">Корея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="thailand.html">Таиланд</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="vietnam.html">Вьетнам</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content animate-fadeInUp">
+                <h1 class="hero-title">Культура Китая</h1>
+                <p class="hero-subtitle">Древняя цивилизация с богатой историей, уникальными традициями и философией</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- О культуре Китая -->
+    <section class="section bg-pattern" id="about">
+        <div class="container">
+            <h2 class="section-title">Культурное наследие Китая</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-dragon"></i>
+                        </div>
+                        <h3 class="feature-title">Мифология и символы</h3>
+                        <p>Китайская культура богата символами: драконы, фениксы, символ инь-ян. Дракон - символ императорской власти и удачи.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-scroll"></i>
+                        </div>
+                        <h3 class="feature-title">Каллиграфия и искусство</h3>
+                        <p>Китайская каллиграфия считается высшей формой искусства. Традиционная живопись тушью известна своей элегантностью.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="feature-title">Философия и религия</h3>
+                        <p>Конфуцианство, даосизм и буддизм сформировали китайское мировоззрение, этику и социальные нормы.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Традиции -->
+    <section class="section" id="traditions">
+        <div class="container">
+            <h2 class="section-title">Традиции и праздники Китая</h2>
+            
+            <div class="tradition-section" id="new-year">
+                <h3 class="tradition-title">Китайский Новый год <i class="dragon-decoration">🐉</i></h3>
+                <div class="row">
+                    <div class="col-md-8">
+                        <p>Самый важный традиционный праздник в Китае, также известный как Праздник Весны. Отмечается по лунному календарю в период с 21 января по 20 февраля.</p>
+                        <p><strong>Традиции:</strong></p>
+                        <ul>
+                            <li>Семейные ужины с традиционными блюдами</li>
+                            <li>Фейерверки и петарды для отпугивания злых духов</li>
+                            <li>Танцы драконов и львов</li>
+                            <li>Дарение красных конвертов (хунбао) с деньгами</li>
+                            <li>Уборка дома перед праздником для изгнания неудач</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="https://avatars.mds.yandex.net/i?id=9ad67bd138bccd4098b3a98e8e82cb4ad7cb375b-16302628-images-thumbs&n=13" class="img-fluid rounded" alt="Китайский Новый год">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tradition-section">
+                <h3 class="tradition-title">Праздник Луны <i class="dragon-decoration">🌕</i></h3>
+                <div class="row">
+                    <div class="col-md-4">
+                        <img src="https://avatars.mds.yandex.net/i?id=703f40ce6cb603c8bdd1def104e8319db30ea6d8-7174559-images-thumbs&n=13" class="img-fluid rounded" alt="Праздник Луны">
+                    </div>
+                    <div class="col-md-8">
+                        <p>Праздник середины осени, отмечаемый в 15-й день 8-го месяца по лунному календарю. Символизирует единство семьи и сбор урожая.</p>
+                        <p><strong>Традиции:</strong></p>
+                        <ul>
+                            <li>Семейные воссоединения и любование полной луной</li>
+                            <li>Поедание лунных пряников (юэбинов)</li>
+                            <li>Запуск небесных фонариков</li>
+                            <li>Рассказывание легенд о Чанъэ - богине Луны</li>
+                            <li>Молитвы о благополучии семьи</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tradition-section">
+                <h3 class="tradition-title">Чайная культура <i class="dragon-decoration">🍵</i></h3>
+                <div class="row">
+                    <div class="col-md-8">
+                        <p>Китай - родина чая, и чайная культура здесь имеет глубокие корни. Чайные церемонии отражают китайскую философию гармонии и уважения.</p>
+                        <p><strong>Особенности:</strong></p>
+                        <ul>
+                            <li>Гунфуча - традиционная китайская чайная церемония</li>
+                            <li>Разнообразие сортов: зеленый, улун, пуэр, белый чай</li>
+                            <li>Чай как символ гостеприимства и уважения</li>
+                            <li>Использование специальной посуды: чайники, пиалы, чахай</li>
+                            <li>Философское значение чаепития</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="https://avatars.mds.yandex.net/i?id=5b144ad0a742300a5ec25b8ba652b3805657e087-11485557-images-thumbs&n=13" class="img-fluid rounded" alt="Китайская чайная церемония">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Кухня -->
+    <section class="section bg-light" id="cuisine">
+        <div class="container">
+            <h2 class="section-title">Китайская кухня</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom">
+                        <img src="https://avatars.mds.yandex.net/i?id=19ea5d0822949ace191f09d8a672233051286c25-10652477-images-thumbs&n=13" class="card-img-top" alt="Пекинская утка">
+                        <div class="card-body-custom">
+                            <h3 class="card-title-custom">Пекинская утка</h3>
+                            <p class="card-text-custom">Знаменитое блюдо пекинской кухни с хрустящей кожицей, подается с тонкими блинчиками, луком и соусом хойсин. Символ китайской гастрономии.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom">
+                        <img src="https://avatars.mds.yandex.net/i?id=b7ed3ac66af0a96728220dfc7a9425543ab77201-7083384-images-thumbs&n=13" class="card-img-top" alt="Димсам">
+                        <div class="card-body-custom">
+                            <h3 class="card-title-custom">Димсам</h3>
+                            <p class="card-text-custom">Традиционные китайские закуски, подаваемые в небольших порциях: пельмени, булочки и другие деликатесы. Популярны на юге Китая и в Гонконге.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card-custom">
+                        <img src="https://avatars.mds.yandex.net/i?id=4ac5c143d412634849946f91c168498c2148e233-5865987-images-thumbs&n=13" class="card-img-top" alt="Китайский горячий горшок">
+                        <div class="card-body-custom">
+                            <h3 class="card-title-custom">Хого</h3>
+                            <p class="card-text-custom">Китайский самовар или горячий горшок - популярное блюдо, особенно в холодное время года. Участники сами готовят ингредиенты в кипящем бульоне.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цитата -->
+    <section class="quote-section">
+        <div class="container">
+            <p class="quote">"Путешествие в тысячу ли начинается с первого шага."</p>
+            <p class="quote-author">- Лао-цзы, китайский философ</p>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Галерея китайской культуры</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=d79fdff0485886b0ecc4a3b97d18b9bf5003a1f8-5253174-images-thumbs&n=13" class="gallery-img" alt="Великая Китайская стена">
+                        <div class="gallery-overlay">
+                            <h4>Великая Китайская стена</h4>
+                            <p>Символ китайской цивилизации</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=63cc210a61bfd7af6e9b0a497f2a438c5e67a777-5381936-images-thumbs&n=13" class="gallery-img" alt="Запретный город">
+                        <div class="gallery-overlay">
+                            <h4>Запретный город</h4>
+                            <p>Императорский дворец в Пекине</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="gallery-item">
+                        <img src="https://avatars.mds.yandex.net/i?id=3f12ec734ad24bbe63701866f43ba613edcf0ee7-5219096-images-thumbs&n=13" class="gallery-img" alt="Терракотовая армия">
+                        <div class="gallery-overlay">
+                            <h4>Терракотовая армия</h4>
+                            <p>Древнее захоронение воинов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>Культура Китая</h5>
+                    <p>Древняя цивилизация с богатой историей, уникальными традициями и философией, оказавшая влияние на всю Восточную Азию.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Страны</h5>
+                    <ul class="footer-links">
+                        <li><a href="china.html">Китай</a></li>
+                        <li><a href="japan.html">Япония</a></li>
+                        <li><a href="india.html">Индия</a></li>
+                        <li><a href="korea.html">Корея</a></li>
+                        <li><a href="thailand.html">Таиланд</a></li>
+                        <li><a href="vietnam.html">Вьетнам</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Традиции Китая</h5>
+                    <ul class="footer-links">
+                        <li><a href="china.html#new-year">Китайский Новый год</a></li>
+                        <li><a href="#cuisine">Китайская кухня</a></li>
+                        <li><a href="#">Чайная культура</a></li>
+                        <li><a href="#">Китайская каллиграфия</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Разделы</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="china.html#about">О культуре</a></li>
+                        <li><a href="china.html#traditions">Традиции</a></li>
+                        <li><a href="china.html#cuisine">Кухня</a></li>
+                        <li><a href="china.html#gallery">Галерея</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Культура Азии. Все права защищены. | Проект Артёма Коннова</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Анимация при прокрутке
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.98)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.95)';
+            }
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
